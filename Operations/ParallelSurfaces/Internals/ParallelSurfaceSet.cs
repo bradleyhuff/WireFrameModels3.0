@@ -12,6 +12,7 @@ namespace Operations.ParallelSurfaces.Internals
     internal class ParallelSurfaceSet
     {
         public IWireFrameMesh Mesh { get; set; }
+        //public IWireFrameMesh ScreenMesh { get; set; }
         public int Index { get; set; }
         public List<Point3D[]> SurfaceLoops { get; set; }
         public List<Quadrangle> QuadrangleSets { get; set; }

@@ -195,6 +195,11 @@ namespace Operations.Intermesh.Basics
         public List<IntermeshTriangle> IntersectingTriangles { get; } = new List<IntermeshTriangle>();
         public Dictionary<int, IntermeshIntersection> GatheringSets { get; } = new Dictionary<int, IntermeshIntersection>();
 
+        public bool HasGatheringIntersections()
+        {
+            return GatheringSets.Values.SelectMany(s => s.Intersections).Any();
+        }
+
         public List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPoint>> FillChains { get; set; } = new List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPoint>>();
         public List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPoint>> ModifiedFillChains { get; set; } = new List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPoint>>();
         public List<FillTriangle> Fillings { get; set; } = new List<FillTriangle>();

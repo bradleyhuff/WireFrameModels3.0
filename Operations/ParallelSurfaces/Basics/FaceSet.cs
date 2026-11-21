@@ -24,5 +24,7 @@ namespace Operations.ParallelSurfaces.Basics
         public GroupingCollection Face { get; }
 
         public IWireFrameMesh FacePlate { get; set; }
+
+        //public IWireFrameMesh FaceScreen { get; set; }
     }
 }

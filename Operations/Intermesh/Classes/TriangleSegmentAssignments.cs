@@ -43,6 +43,8 @@ namespace Operations.Intermesh.Classes
                     }
                 }
             }
+            var intersections = intermeshTriangles.SelectMany(t => t.GatheringSets.Select(i => i.Value)).Where(i => i is not null).SelectMany(i => i.Intersections).Count();
+            ConsoleLog.WriteLine($"Intersections {intersections}");
 
             if (!Mode.ThreadedRun) ConsoleLog.WriteLine($"Triangle segment assignments. Elapsed time {(DateTime.Now - start).TotalSeconds} seconds.");
         }

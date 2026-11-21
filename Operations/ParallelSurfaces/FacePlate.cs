@@ -5,6 +5,7 @@ using BasicObjects.MathExtensions;
 using Collections.Buckets;
 using Collections.Threading;
 using Collections.WireFrameMesh.Basics;
+using Collections.WireFrameMesh.BasicWireFrameMesh;
 using Collections.WireFrameMesh.Interfaces;
 using FileExportImport;
 using Operations.Basics;
@@ -33,7 +34,7 @@ namespace Operations.ParallelSurfaces
             Mode.ThreadedRun = true;
             ConsoleLog.Push("Build face plate clusters");
 
-            var clusters = GroupingCollection.ExtractClusters(mesh.Triangles).Select(c => new ClusterSet(c))/*.Where(c => c.Id == 12)*//*.Where(c => c.Id == 159)*//*.Where(c => c.Id == 75)*/.ToArray();
+            var clusters = GroupingCollection.ExtractClusters(mesh.Triangles).Select(c => new ClusterSet(c))/*.Where(c => c.Id == 159)*/.ToArray();
             foreach (var c in clusters)
             {
                 foreach (var f in GroupingCollection.ExtractFaces(c.Cluster)) { c.Faces.Add(new FaceSet(f)); }
@@ -62,7 +63,7 @@ namespace Operations.ParallelSurfaces
 
             CreateBasePerimeterSegments(output, face.Face);
             CreateParallelSurface(output, faceMesh, state.Thickness);
-
+            // CreateParallelSurfaceScreen(output, face.Face.Create(), state.Thickness);
             output.Mesh.IntermeshSingle();
             RemoveInternalFolds(output.Mesh, state.Thickness);
             BuildSurfaceLoops(output);
@@ -74,6 +75,7 @@ namespace Operations.ParallelSurfaces
             FixZeroNormals(output);
 
             face.FacePlate = output.Mesh;
+            //face.FaceScreen = output.ScreenMesh;
 
             ConsoleLog.WriteLine($"Face {face.Id} Triangles {face.FacePlate.Triangles.Count} Thread {threadState.ThreadId} Elapsed time {(DateTime.Now - start).TotalSeconds} seconds.");
         }
@@ -98,6 +100,7 @@ namespace Operations.ParallelSurfaces
             var output = BuildParallelSurfaces(mesh, thickness).ToArray();
             foreach (var facePlate in output)
             {
+                //CreateParallelSurfaceScreen(facePlate, mesh, thickness);
                 facePlate.Mesh.IntermeshSingle();
                 RemoveInternalFolds(facePlate.Mesh, thickness);
                 BuildSurfaceLoops(facePlate);
@@ -465,6 +468,19 @@ namespace Operations.ParallelSurfaces
             }
 
             set.Mesh.AddRangeTriangles(additions, $"S{set.Index}", 0);
+        }
+
+        private static void CreateParallelSurfaceScreen(ParallelSurfaceSet set, IWireFrameMesh faceMesh, double displacement)
+        {
+            var additions = new List<SurfaceTriangle>();
+            displacement *= 0.5;
+            foreach (var triangle in faceMesh.Triangles)
+            {
+                var surfaceTriangle = CreateParallelSurface(triangle, displacement);
+                additions.Add(surfaceTriangle);
+            }
+            //set.ScreenMesh = WireFrameMesh.Create();
+            //set.ScreenMesh.AddRangeTriangles(additions, $"", 0);
         }
 
         private static SurfaceTriangle CreateParallelSurface(PositionTriangle triangle, double displacement)

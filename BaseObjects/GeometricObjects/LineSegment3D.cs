@@ -461,7 +461,7 @@ namespace BasicObjects.GeometricObjects
         }
         public static double Distance(LineSegment3D a, LineSegment3D b)
         {
-            var intersection = Line3D.Intersection(a.Start, a.Vector, b.Start, b.Vector);
+            var intersection = Line3D.Intersection(a.Start, a.Vector, b.Start, b.Vector); // Line segment from common normal direction intersecting lines a and b.
             if (intersection is not null && a.PointIsAtOrBetweenEndpoints(intersection.Start) && b.PointIsAtOrBetweenEndpoints(intersection.End))
             {
                 return intersection.Length;
@@ -469,10 +469,10 @@ namespace BasicObjects.GeometricObjects
 
             var projectionPointDistance = Math.Math.Min(a.ProjectionDistance(b.Start), a.ProjectionDistance(b.End),
                 b.ProjectionDistance(a.Start), b.ProjectionDistance(a.End));
-            if (!double.IsNaN(projectionPointDistance)) { return projectionPointDistance; }
+            if (!double.IsNaN(projectionPointDistance)) { return projectionPointDistance; } // Lines a and b are parallel and has a containing endpoint.
 
             var endpointDistance = Math.Math.Min(Point3D.Distance(a.Start, b.Start), Point3D.Distance(a.Start, b.End),
-                Point3D.Distance(a.End, b.Start), Point3D.Distance(a.End, b.End));
+                Point3D.Distance(a.End, b.Start), Point3D.Distance(a.End, b.End)); // All other cases.
             return endpointDistance;
         }
 

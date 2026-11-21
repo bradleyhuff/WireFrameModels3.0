@@ -226,6 +226,25 @@ namespace Collections.WireFrameMesh.Basics
             }
         }
 
+        public IEnumerable<PositionTriangle> AllVerticies
+        {
+            get
+            {
+                foreach (var vertex in Averticies)
+                {
+                    yield return vertex;
+                }
+                foreach (var vertex in Bverticies)
+                {
+                    yield return vertex;
+                }
+                foreach (var vertex in Cverticies)
+                {
+                    yield return vertex;
+                }
+            }
+        }
+
         public IReadOnlyList<PositionTriangle> AexclusiveVerticies
         {
             get

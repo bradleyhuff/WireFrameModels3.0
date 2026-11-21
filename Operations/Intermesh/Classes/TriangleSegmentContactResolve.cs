@@ -25,7 +25,7 @@ namespace Operations.Intermesh.Classes
 
             int count = 0;
             var usedSegments = new Combination2Dictionary<bool>();
-            SetAdjacents(intermeshTriangles);
+            //SetAdjacents(intermeshTriangles);
             while (true)
             {
                 Assign(intermeshTriangles);

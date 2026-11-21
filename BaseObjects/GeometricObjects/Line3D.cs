@@ -147,7 +147,7 @@ namespace BasicObjects.GeometricObjects
         public static LineSegment3D Intersection(Point3D aStart, Vector3D aVector, Point3D bStart, Vector3D bVector)
         {
             var direction = Vector3D.Cross(aVector.Direction, bVector.Direction);
-            if (direction.Magnitude < E.Double.ProximityError) { return null; }
+            if (direction.Magnitude < E.Double.ProximityError) { return null; } // Vectors are parallel.
 
             E.LinearSystems.Solve3x3(
                 aVector.X, -bVector.X, direction.X,
@@ -164,7 +164,7 @@ namespace BasicObjects.GeometricObjects
             double by = bStart.Y + α1 * bVector.Y;
             double bz = bStart.Z + α1 * bVector.Z;
 
-            return new LineSegment3D(ax, ay, az, bx, by, bz);
+            return new LineSegment3D(ax, ay, az, bx, by, bz); // Line segment from common normal direction intersecting lines a and b.
         }
 
         internal static Point3D MidPointIntersection(Point3D aStart, Vector3D aVector, Point3D bStart, Vector3D bVector, out double gap)

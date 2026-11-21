@@ -9,7 +9,9 @@ using Operations.Basics;
 using Operations.Groupings.Basics;
 using Operations.Groupings.FileExportImport;
 using Operations.Intermesh;
+using Operations.ParallelSurfaces;
 using Operations.Regions;
+using Operations.Diagnostics.Intermesh;
 using Console = BaseObjects.Console;
 
 namespace Operations.SetOperators
@@ -43,6 +45,7 @@ namespace Operations.SetOperators
 
             DateTime start = DateTime.Now;
             if (!Mode.ThreadedRun) ConsoleLog.Push(note);
+            //WavefrontFile.Export(gridB, $"Wavefront/RemainingGroups/Set-{FacePlateTrimming.Set}/Difference");
             var sum = CombineAndMark(gridA, gridB, out Space space);
             if (Mode.ThreadedRun)
             {
@@ -62,6 +65,11 @@ namespace Operations.SetOperators
             var groups = SurfaceExtraction(sum);
             var remainingGroups = TestAndRemoveSurfaces(sum, groups, space, includeGroup);
             //BaseObjects.Console.WriteLine($"Remaining groups: {string.Join(", ", remainingGroups.Select(g => $"{g.Id}: {g.Triangles.Count()}"))}", ConsoleColor.Yellow);
+            //foreach (var group in remainingGroups)
+            //{
+            //    WavefrontFile.Export(group.Create(), $"Wavefront/RemainingGroups/Set-{FacePlateTrimming.Set}/Group-{group.Id}");
+            //}
+            
             IncludedGroupInverts(remainingGroups);
 
             //ConsoleLog.MaximumLevels = 8;
@@ -137,8 +145,8 @@ namespace Operations.SetOperators
                 var tag2Region = Region.OnBoundary;
                 var tag = testTriangle.Tag;
 
-                if (tag == 1) { tag2Region = space.RegionOfPoint(testTriangle.Triangle.Center, 2); }
-                if (tag == 2) { tag1Region = space.RegionOfPoint(testTriangle.Triangle.Center, 1); }
+                    if (tag == 1) { tag2Region = space.RegionOfPoint(testTriangle.Triangle.Center, 2); }
+                    if (tag == 2) { tag1Region = space.RegionOfPoint(testTriangle.Triangle.Center, 1); }
 
                 if (!includeGroup(tag1Region, tag2Region))
                 {
@@ -146,7 +154,6 @@ namespace Operations.SetOperators
                 }
                 else
                 {
-                    //BaseObjects.Console.WriteLine($"Remaining surface {surface.Id}");
                     remainingSurfaces.Add(surface);
                 }
             }

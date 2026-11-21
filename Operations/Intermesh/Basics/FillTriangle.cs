@@ -82,9 +82,10 @@ namespace Operations.Intermesh.Basics
             }
         }
 
-        public void AddWireFrameTriangle(IWireFrameMesh mesh)
+        public PositionTriangle AddWireFrameTriangle(IWireFrameMesh mesh)
         {
             var positionTriangle = mesh.AddTriangle(PointA.Point, NormalA, PointB.Point, NormalB, PointC.Point, NormalC, _positionTriangle.Trace, _positionTriangle.Tag);
+            return positionTriangle;
         }
     }
 }

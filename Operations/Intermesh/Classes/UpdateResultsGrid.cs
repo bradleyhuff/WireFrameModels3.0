@@ -1,4 +1,5 @@
 ﻿using BaseObjects;
+using Collections.WireFrameMesh.Basics;
 using Collections.WireFrameMesh.Interfaces;
 using Operations.Basics;
 using Operations.Intermesh.Basics;
@@ -12,18 +13,16 @@ namespace Operations.Intermesh.Classes
 {
     internal class UpdateResultsGrid
     {
-        internal static void Action(IWireFrameMesh mesh, IEnumerable<IntermeshTriangle> processTriangles)
+        internal static IEnumerable<PositionTriangle> Action(IWireFrameMesh mesh, IEnumerable<IntermeshTriangle> processTriangles)
         {
             var start = DateTime.Now;
 
             var processPositionTriangles = processTriangles.Select(p => p.PositionTriangle).ToArray();
             var removalCount = mesh.RemoveAllTriangles(processPositionTriangles);
             var fillings = processTriangles.SelectMany(t => t.Fillings).Where(f => !f.IsDisabled).ToArray();
-            foreach (var filling in fillings)
-            {
-                filling.AddWireFrameTriangle(mesh);
-            }
+            var addedTriangles = fillings.Select(f => f.AddWireFrameTriangle(mesh)).ToArray();
             if (!Mode.ThreadedRun) ConsoleLog.WriteLine($"Update result grid: Triangle removals:  Fills:  Elapsed time {(DateTime.Now - start).TotalSeconds} seconds.");
+            return addedTriangles;
         }
     }
 }

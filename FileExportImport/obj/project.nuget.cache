@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "NUv2OdZHNfs=",
+  "dgSpecHash": "M05truLNxlM=",
   "success": true,
   "projectFilePath": "C:\\Projects\\WireFrameModels3.0\\FileExportImport\\FileExportImport.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\bhuff\\.nuget\\packages\\tyoshimura.multiprecision\\7.1.0\\tyoshimura.multiprecision.7.1.0.nupkg.sha512"
+  ],
   "logs": []
 }

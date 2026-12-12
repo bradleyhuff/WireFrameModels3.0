@@ -34,7 +34,7 @@ namespace Operations.ParallelSurfaces
             Mode.ThreadedRun = true;
             ConsoleLog.Push("Build face plate clusters");
 
-            var clusters = GroupingCollection.ExtractClusters(mesh.Triangles).Select(c => new ClusterSet(c))/*.Where(c => c.Id == 159)*/.ToArray();
+            var clusters = GroupingCollection.ExtractClusters(mesh.Triangles).Select(c => new ClusterSet(c)).Where(c => c.Id == 139).ToArray();
             foreach (var c in clusters)
             {
                 foreach (var f in GroupingCollection.ExtractFaces(c.Cluster)) { c.Faces.Add(new FaceSet(f)); }
@@ -380,8 +380,8 @@ namespace Operations.ParallelSurfaces
                     if (!match.Triangle.PointIsOn(projection)) { continue; }
                     count++;
                     var distance = Point3D.Distance(testPoint, projection);
-                    if (distance < thickness - GapConstants.Proximity) { removeFold = true; break; }
-                    if (distance > thickness + GapConstants.Proximity) { exteriorCount++; }
+                    if (distance < thickness - GapConstants.Resolver) { removeFold = true; break; }//
+                    if (distance > thickness + GapConstants.Resolver) { exteriorCount++; }//
                 }
 
                 if (removeFold || count == exteriorCount) { output.RemoveAllTriangles(fold.Triangles); }

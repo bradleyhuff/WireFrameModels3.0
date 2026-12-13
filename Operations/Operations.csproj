@@ -21,8 +21,4 @@
     <Folder Include="Intermesh\Interfaces\" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="TYoshimura.MultiPrecision" Version="7.1.0" />
-  </ItemGroup>
-
 </Project>

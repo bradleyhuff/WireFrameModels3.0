@@ -10,10 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Math\" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <PackageReference Include="TYoshimura.DoubleDouble" Version="5.1.3" />
     <PackageReference Include="TYoshimura.MultiPrecision" Version="7.1.0" />
   </ItemGroup>
 

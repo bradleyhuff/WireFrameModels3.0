@@ -8,13 +8,13 @@ namespace BaseObjects.Transformations
         public static IEnumerable<Vector3D> UnitCircularArcPlot(Vector3D start, Vector3D end, int steps)
         {
             var theta = Vector3D.Angle(start, end);
-            var D = Math.Sqrt(2 - 2 * Math.Cos(theta));
+            var D = System.Math.Sqrt(2 - 2 * System.Math.Cos(theta));
 
             for (int i = 0; i <= steps; i++)
             {
                 double alpha = (double)i / steps;
                 double angle = theta * alpha;
-                double beta = Math.Sin(angle) / (D * Math.Sin(Math.PI / 2 + theta / 2 - angle));
+                double beta = System.Math.Sin(angle) / (D * System.Math.Sin(System.Math.PI / 2 + theta / 2 - angle));
 
                 yield return ((1 - beta) * start + beta * end).Direction;
             }
@@ -114,13 +114,13 @@ namespace BaseObjects.Transformations
             var end = row[row.Length - 1].Vector.Direction;
 
             var theta = Vector3D.Angle(start, end);
-            var D = Math.Sqrt(2 - 2 * Math.Cos(theta));
+            var D = System.Math.Sqrt(2 - 2 * System.Math.Cos(theta));
 
             for (int i = 1; i < steps - 1; i++)
             {
                 double alpha = (double)i / (steps - 1);
                 double angle = theta * alpha;
-                double beta = Math.Sin(angle) / (D * Math.Sin(Math.PI / 2 + theta / 2 - angle));
+                double beta = System.Math.Sin(angle) / (D * System.Math.Sin(System.Math.PI / 2 + theta / 2 - angle));
                 var interpolation = (1 - beta) * start + beta * end;
 
                 row[i].Vector = interpolation.Direction;

@@ -197,9 +197,9 @@ namespace BaseObjects.Transformations
         public static Transform Rotation(double x, double y, double z, double angle)
         {
             var axis = new Vector3D(x, y, z).Direction;
-            var cc = 1 - Math.Cos(angle);
-            var s = Math.Sin(angle);
-            var c = Math.Cos(angle);
+            var cc = 1 - System.Math.Cos(angle);
+            var s = System.Math.Sin(angle);
+            var c = System.Math.Cos(angle);
 
             Transform t = new Transform();
             t.p00 = axis.X * axis.X * cc + c;
@@ -466,9 +466,9 @@ namespace BaseObjects.Transformations
 
         private static Vector3D GetBasisAxis(Vector3D scaleDirection)
         {
-            var dotX = Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisX));
-            var dotY = Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisY));
-            var dotZ = Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisZ));
+            var dotX = System.Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisX));
+            var dotY = System.Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisY));
+            var dotZ = System.Math.Abs(Vector3D.Dot(scaleDirection, Vector3D.BasisZ));
 
             if (dotX < dotY && dotX < dotZ) { return Vector3D.BasisX; }
             if (dotY < dotZ && dotY < dotX) { return Vector3D.BasisY; }

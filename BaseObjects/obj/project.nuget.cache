@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "h5hxXNZz5vg=",
+  "dgSpecHash": "coJpwhw3g6U=",
   "success": true,
   "projectFilePath": "C:\\Projects\\WireFrameModels3.0\\BaseObjects\\BaseObjects.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\bhuff\\.nuget\\packages\\tyoshimura.doubledouble\\5.1.3\\tyoshimura.doubledouble.5.1.3.nupkg.sha512",
     "C:\\Users\\bhuff\\.nuget\\packages\\tyoshimura.multiprecision\\7.1.0\\tyoshimura.multiprecision.7.1.0.nupkg.sha512"
   ],
   "logs": []

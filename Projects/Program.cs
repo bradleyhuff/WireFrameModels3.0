@@ -11,10 +11,10 @@
 //new VectorAngleCheck().Run();
 //new RoundedCube().Run();
 //new IntermeshDevelopment().Run();
-new DiceMeshTest().Run();
+//new DiceMeshTest().Run();
 //new UnionCheck().Run();
 //new TriangleIntersections().Run();
 //new TriangleIntersectionTests().Run();
-//new Multiprecision().Run();
+new Multiprecision().Run();
 
 Console.ReadLine();

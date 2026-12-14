@@ -5,6 +5,10 @@ namespace BaseObjects.Math
 {
     public struct Quadruple
     {
+        public const double ProximityError = 1.0e-27;
+        public const double DifferenceError = 1.0e-30;
+        public const double RadianDifferenceError = 1.0e-30;
+
         private ddouble _value;
         public Quadruple(string input)
         {
@@ -70,6 +74,11 @@ namespace BaseObjects.Math
             return _value.ToString();
         }
 
+        public string ToString(string format)
+        {
+            return _value.ToString(format);
+        }
+
         public static implicit operator Quadruple(string input)
         {
             return new Quadruple(input);
@@ -99,6 +108,8 @@ namespace BaseObjects.Math
         {
             return new Quadruple(input);
         }
+
+        public static Quadruple operator -(Quadruple a) => new Quadruple(-a._value);
 
         public static Quadruple operator +(Quadruple a, Quadruple b)
         {
@@ -150,9 +161,54 @@ namespace BaseObjects.Math
             return a._value != b._value;
         }
 
+        public static Quadruple Abs(Quadruple a)
+        {
+            return new Quadruple(ddouble.Abs(a._value));
+        }
+
+        public static Quadruple Min(Quadruple a, Quadruple b)
+        {
+            return new Quadruple(ddouble.Min(a._value, b._value));
+        }
+
+        public static Quadruple Max(Quadruple a, Quadruple b)
+        {
+            return new Quadruple(ddouble.Max(a._value, b._value));
+        }
+
+        public static Quadruple Min(Quadruple a, Quadruple b, Quadruple c)
+        {
+            return new Quadruple(ddouble.Min(a._value, b._value, c._value));
+        }
+
+        public static Quadruple Max(Quadruple a, Quadruple b, Quadruple c)
+        {
+            return new Quadruple(ddouble.Max(a._value, b._value, c._value));
+        }
+
+        public static Quadruple Min(Quadruple a, Quadruple b, Quadruple c, Quadruple d)
+        {
+            return new Quadruple(ddouble.Min(a._value, b._value, c._value, d._value));
+        }
+
+        public static Quadruple Max(Quadruple a, Quadruple b, Quadruple c, Quadruple d)
+        {
+            return new Quadruple(ddouble.Max(a._value, b._value, c._value, d._value));
+        }
+
         public static Quadruple Sqrt(Quadruple a)
         {
             return new Quadruple(ddouble.Sqrt(a._value));
+        }
+
+        public static Quadruple Square(Quadruple a)
+        {
+            return new Quadruple(a._value * a._value);
+        }
+
+        public static Quadruple Sign(Quadruple a)
+        {
+            return new Quadruple(ddouble.Sign(a._value));
         }
 
         public static Quadruple operator ^(Quadruple a, Quadruple b)
@@ -163,6 +219,86 @@ namespace BaseObjects.Math
         public static Quadruple Pow(Quadruple a, Quadruple b)
         {
             return new Quadruple(ddouble.Pow(a._value, b._value));
+        }
+
+        public static Quadruple NaN
+        {
+            get { return new Quadruple(ddouble.NaN); }
+        }
+
+        public static Quadruple MinValue
+        {
+            get { return new Quadruple(ddouble.MinValue); }
+        }
+
+        public static Quadruple MaxValue
+        {
+            get { return new Quadruple(ddouble.MaxValue); }
+        }
+
+        public static bool IsEqual(Quadruple x, Quadruple y, double epsilon = DifferenceError)
+        {
+            if (x == y) { return true; }
+
+            var absoluteDifference = Abs(x - y);
+            return absoluteDifference < epsilon;
+        }
+
+        public static bool AreEqual(params Quadruple[] v)
+        {
+            for (int i = 1; i < v.Length; i++)
+            {
+                if (!IsEqual(v[0], v[i])) { return false; }
+            }
+            return true;
+        }
+
+        public static bool IsOnInterval(Quadruple a, Quadruple x, Quadruple b)
+        {
+            return a - DifferenceError < x && x < b + DifferenceError;
+        }
+
+        public static bool IsOnInterval(Quadruple a, Quadruple x, Quadruple b, Quadruple zone)
+        {
+            return a - zone < x && x < b + zone;
+        }
+
+        public static bool IsOutsideInterval(Quadruple a, Quadruple x, Quadruple b)
+        {
+            return a - DifferenceError > x || x > b + DifferenceError;
+        }
+
+        public static bool IsInInterval(Quadruple a, Quadruple x, Quadruple b)
+        {
+            return a + DifferenceError < x && x < b - DifferenceError;
+        }
+
+        public static bool IsBetween(Quadruple x, Quadruple min, Quadruple max)
+        {
+            return x >= min && x <= max;
+        }
+
+        public static Quadruple RoundToZero(Quadruple x)
+        {
+            if (Abs(x) < DifferenceError) { return new Quadruple(0); }
+            return x;
+        }
+
+        public static bool IsValid(Quadruple value)
+        {
+            if (IsNaN(value)) { return false; }
+            if (IsInfinity(value)) { return false; }
+            return true;
+        }
+
+        public static bool IsNaN(Quadruple value)
+        {
+            return ddouble.IsNaN(value._value);
+        }
+
+        public static bool IsInfinity(Quadruple value)
+        {
+            return ddouble.IsInfinity(value._value);
         }
 
         public static Quadruple e
@@ -213,6 +349,11 @@ namespace BaseObjects.Math
         public static Quadruple Atan(Quadruple a)
         {
             return new Quadruple(ddouble.Atan(a._value));
+        }
+
+        public static Quadruple Atan2(Quadruple a, Quadruple b)
+        {
+            return new Quadruple(ddouble.Atan2(a._value, b._value));
         }
 
         public static Quadruple Sinh(Quadruple a)

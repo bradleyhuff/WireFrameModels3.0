@@ -1,8 +1,4 @@
-﻿using MultiPrecision;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using WireFrameModels3._0;
+﻿using WireFrameModels3._0;
 using BaseObjects.Math;
 
 namespace Projects.Projects

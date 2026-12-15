@@ -5,9 +5,9 @@ namespace BaseObjects.Math
 {
     public struct Quadruple
     {
-        public const double ProximityError = 1.0e-27;
-        public const double DifferenceError = 1.0e-30;
-        public const double RadianDifferenceError = 1.0e-30;
+        public const double ProximityError = 1.0e-24;
+        public const double DifferenceError = 1.0e-27;
+        public const double RadianDifferenceError = 1.0e-27;
 
         private ddouble _value;
         public Quadruple(string input)
@@ -107,6 +107,31 @@ namespace BaseObjects.Math
         public static implicit operator Quadruple(decimal input)
         {
             return new Quadruple(input);
+        }
+
+        public static Quadruple Parse(string input)
+        {
+            return new Quadruple(ddouble.Parse(input));
+        }
+
+        public static Quadruple Min(params Quadruple[] list)
+        {
+            Quadruple minValue = Quadruple.MaxValue;
+            foreach (Quadruple element in list)
+            {
+                minValue = Min(minValue, element);
+            }
+            return list.All(e => IsNaN(e)) ? NaN : minValue;
+        }
+
+        public static Quadruple Max(params Quadruple[] list)
+        {
+            Quadruple maxValue = Quadruple.MinValue;
+            foreach (Quadruple element in list)
+            {
+                maxValue = Max(maxValue, element);
+            }
+            return list.All(e => IsNaN(e)) ? NaN : maxValue;
         }
 
         public static Quadruple operator -(Quadruple a) => new Quadruple(-a._value);

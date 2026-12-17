@@ -201,8 +201,8 @@ namespace Operations.Intermesh.Basics
             return GatheringSets.Values.SelectMany(s => s.Intersections).Any();
         }
 
-        public List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPointQ>> FillChains { get; set; } = new List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPointQ>>();
-        public List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPointQ>> ModifiedFillChains { get; set; } = new List<ISurfaceSegmentChaining<PlanarFillingGroup, IntermeshPointQ>>();
+        public List<ISurfaceSegmentChainingQ<PlanarFillingGroupQ, IntermeshPointQ>> FillChains { get; set; } = new List<ISurfaceSegmentChainingQ<PlanarFillingGroupQ, IntermeshPointQ>>();
+        public List<ISurfaceSegmentChainingQ<PlanarFillingGroupQ, IntermeshPointQ>> ModifiedFillChains { get; set; } = new List<ISurfaceSegmentChainingQ<PlanarFillingGroupQ, IntermeshPointQ>>();
         public List<FillTriangleQ> Fillings { get; set; } = new List<FillTriangleQ>();
         public Vector3DQ NormalFromProjectedPoint(Point3DQ point)
         {

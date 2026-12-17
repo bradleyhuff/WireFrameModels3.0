@@ -236,6 +236,16 @@ namespace BaseObjects.Math
             return new Quadruple(ddouble.Sign(a._value));
         }
 
+        public static Quadruple Floor(Quadruple a)
+        {
+            return new Quadruple(ddouble.Floor(a._value));
+        }
+
+        public static Quadruple Ceiling(Quadruple a)
+        {
+            return new Quadruple(ddouble.Ceiling(a._value));
+        }
+
         public static Quadruple operator ^(Quadruple a, Quadruple b)
         {
             return new Quadruple(ddouble.Pow(a._value, b._value));

@@ -17,8 +17,8 @@ namespace Operations.Intermesh.Basics
             if (a.Id == b.Id) { return false; }
             if (a.Key == b.Key) { return false; }
             if (a.IsRemoved || b.IsRemoved) { return false; }
-            if (Point3DQ.Distance(a.A.Point, b.A.Point) < GapConstants.Resolver && Point3DQ.Distance(a.B.Point, b.B.Point) < GapConstants.Resolver) { return true; }
-            if (Point3DQ.Distance(a.A.Point, b.B.Point) < GapConstants.Resolver && Point3DQ.Distance(a.B.Point, b.A.Point) < GapConstants.Resolver) { return true; }
+            if (Point3DQ.Distance(a.A.Point, b.A.Point) < GapConstantsQ.Resolver && Point3DQ.Distance(a.B.Point, b.B.Point) < GapConstantsQ.Resolver) { return true; }
+            if (Point3DQ.Distance(a.A.Point, b.B.Point) < GapConstantsQ.Resolver && Point3DQ.Distance(a.B.Point, b.A.Point) < GapConstantsQ.Resolver) { return true; }
             return false;
         }
 
@@ -46,7 +46,7 @@ namespace Operations.Intermesh.Basics
             if (distances.Count() < collinearPoints) { distances = distancesToB; }
             if (distances.Count() < collinearPoints) { return false; }
 
-            return distances.All(d => d < GapConstants.Resolver);
+            return distances.All(d => d < GapConstantsQ.Resolver);
         }
 
         public static bool IsCross((IntermeshSegmentQ, IntermeshSegmentQ) p)
@@ -58,7 +58,7 @@ namespace Operations.Intermesh.Basics
         {
             if (a is null || b is null) { return false; }
             if (a.Id == b.Id) { return false; }
-            if (LineSegment3DQ.Distance(a.Segment, b.Segment) > GapConstants.Resolver) { return false; }
+            if (LineSegment3DQ.Distance(a.Segment, b.Segment) > GapConstantsQ.Resolver) { return false; }
 
             var lineA = a.Segment.LineExtension;
             var lineB = b.Segment.LineExtension;
@@ -70,7 +70,7 @@ namespace Operations.Intermesh.Basics
             var maxDistanceA = Quadruple.Max(distance1, distance2);
             var maxDistanceB = Quadruple.Max(distance3, distance4);
 
-            return Quadruple.Max(maxDistanceA, maxDistanceB) > GapConstants.Resolver;
+            return Quadruple.Max(maxDistanceA, maxDistanceB) > GapConstantsQ.Resolver;
         }
 
         public static bool IsResolved((IntermeshSegmentQ, IntermeshSegmentQ) p)
@@ -98,7 +98,7 @@ namespace Operations.Intermesh.Basics
                 if (p.Id == capsule.A.Id || p.Id == capsule.B.Id) { return false; }
             }
 
-            return segment.Capsules.Any(c => c.Segment.Distance(p.Point) < GapConstants.Resolver);
+            return segment.Capsules.Any(c => c.Segment.Distance(p.Point) < GapConstantsQ.Resolver);
         }
 
         public static IEnumerable<IntermeshSegmentQ> NonAdjoining(this IEnumerable<IntermeshSegmentQ> input)
@@ -148,7 +148,7 @@ namespace Operations.Intermesh.Basics
                 foreach (var capsule2 in pair.Item2.Capsules)
                 {
                     if (capsule1.Id == capsule2.Id) { continue; }
-                    var intersection = LineSegment3DQ.PointIntersection(capsule1.Segment, capsule2.Segment, GapConstants.Resolver);
+                    var intersection = LineSegment3DQ.PointIntersection(capsule1.Segment, capsule2.Segment, GapConstantsQ.Resolver);
                     if (intersection is not null)
                     {
                         return (intersection, capsule1, capsule2, pair.Item1, pair.Item2);

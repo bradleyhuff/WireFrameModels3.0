@@ -664,7 +664,7 @@ namespace BasicObjects.GeometricObjects
             return $"Triangle A: {A} B: {B} C: {C}";
         }
 
-        public static IEnumerable<LineSegment3DQ> LineSegmentIntersections(Triangle3DQ a, Triangle3DQ b, double error = E.Double.ProximityError)
+        public static IEnumerable<LineSegment3DQ> LineSegmentIntersections(Triangle3DQ a, Triangle3DQ b, double error = Quadruple.ProximityError)
         {
             if (a.IsCollinear && b.IsCollinear)
             {
@@ -799,7 +799,7 @@ namespace BasicObjects.GeometricObjects
             return LineSegment3DQ.Intersection(match, segment);
         }
 
-        public static bool Overlaps(Triangle3DQ a, Triangle3DQ b, double error = E.Double.ProximityError)
+        public static bool Overlaps(Triangle3DQ a, Triangle3DQ b, double error = Quadruple.ProximityError)
         {
             if (!AreCoplanar(a, b, error)) { return false; }
 

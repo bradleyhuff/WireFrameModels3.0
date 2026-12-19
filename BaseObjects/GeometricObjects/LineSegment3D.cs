@@ -1,6 +1,7 @@
 ﻿using BaseObjects.Transformations.Interfaces;
 using E = BasicObjects.Math;
 using Double = BasicObjects.Math.Double;
+using BaseObjects.Math;
 
 namespace BasicObjects.GeometricObjects
 {
@@ -51,7 +52,7 @@ namespace BasicObjects.GeometricObjects
 
         public bool IsDegenerate
         {
-            get { return Length < E.Double.ProximityError; }
+            get { return Length < Quadruple.ProximityError; }
         }
 
         private Point3D _center = null;

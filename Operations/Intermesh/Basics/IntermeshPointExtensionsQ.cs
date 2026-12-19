@@ -12,7 +12,7 @@ namespace Operations.Intermesh.Basics
             if (from.Id == to.Id) { return; }
 
             var distance = Point3DQ.Distance(from.Point, to.Point);
-            if (distance > GapConstants.Resolver) { 
+            if (distance > GapConstantsQ.Resolver) { 
                 BaseObjects.Console.WriteLine($"Long transfer {new Combination2(from.Id, to.Id)} {distance}", ConsoleColor.Yellow); }
 
             foreach (var removal in bucket.LinkingSegments(from))

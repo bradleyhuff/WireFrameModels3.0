@@ -27,8 +27,8 @@ namespace Operations.Intermesh.Basics
         {
             if (a is null || b is null) { return false; }
             if (a.Key == b.Key) { return false; }
-            if (Point3DQ.Distance(a.A.Point, b.A.Point) < GapConstants.Resolver && Point3DQ.Distance(a.B.Point, b.B.Point) < GapConstants.Resolver) { return true; }
-            if (Point3DQ.Distance(a.A.Point, b.B.Point) < GapConstants.Resolver && Point3DQ.Distance(a.B.Point, b.A.Point) < GapConstants.Resolver) { return true; }
+            if (Point3DQ.Distance(a.A.Point, b.A.Point) < GapConstantsQ.Resolver && Point3DQ.Distance(a.B.Point, b.B.Point) < GapConstantsQ.Resolver) { return true; }
+            if (Point3DQ.Distance(a.A.Point, b.B.Point) < GapConstantsQ.Resolver && Point3DQ.Distance(a.B.Point, b.A.Point) < GapConstantsQ.Resolver) { return true; }
             return false;
         }
 
@@ -77,10 +77,10 @@ namespace Operations.Intermesh.Basics
         {
             foreach (var capsule in capsules.Where(c => c.A.Id != p.Id && c.B.Id != p.Id))
             {
-                var projection = capsule.Segment.Projection(p.Point, GapConstants.Resolver);
+                var projection = capsule.Segment.Projection(p.Point, GapConstantsQ.Resolver);
                 if (projection is null) { continue; }
                 var distance = Point3DQ.Distance(projection, p.Point);
-                if (distance < GapConstants.Resolver)
+                if (distance < GapConstantsQ.Resolver)
                 {
                     yield return capsule;
                 }

@@ -86,8 +86,10 @@ namespace FileExportImport
 
         private static void FileWrite(IWireFrameMeshQ mesh, string fileName)
         {
-            var templateP = $"0.{"0".Repeat(28)}";
-            var templateN = $"0.{"0".Repeat(21)}";
+            var templateP = $"E24";
+            var templateN = $"E24";
+            //var templateP = $"0.{"0".Repeat(24)}";
+            //var templateN = $"0.{"0".Repeat(21)}";
 
             using (StreamWriter file = new StreamWriter(fileName))
             {

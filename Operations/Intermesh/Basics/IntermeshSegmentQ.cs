@@ -171,10 +171,10 @@ namespace Operations.Intermesh.Basics
 
             foreach (var capsule in _capsules.Where(c => c.A.Id != p.Id && c.B.Id != p.Id))
             {
-                var projection = capsule.Segment.Projection(p.Point, GapConstants.Resolver);
+                var projection = capsule.Segment.Projection(p.Point, GapConstantsQ.Resolver);
                 if (projection is null) { continue; }
                 var distance = Point3DQ.Distance(projection, p.Point);
-                if (distance < GapConstants.Resolver)
+                if (distance < GapConstantsQ.Resolver)
                 {
                     eligibleCapsules.Add(capsule);
                 }
@@ -191,7 +191,7 @@ namespace Operations.Intermesh.Basics
             var distanceB = Point3DQ.Distance(p.Point, B.Point);
 
             var projection = Segment.Projection(p.Point, 0);
-            if (projection is not null && distanceA > GapConstants.Resolver && distanceB > GapConstants.Resolver) { return false; }
+            if (projection is not null && distanceA > GapConstantsQ.Resolver && distanceB > GapConstantsQ.Resolver) { return false; }
 
             AddPrevious(Capsules);
             if (distanceA < distanceB)

@@ -153,7 +153,7 @@ namespace Operations.Diagnostics
             BaseObjects.Console.Write($", ", ConsoleColor.Cyan);
             BaseObjects.Console.Write($"{capsule.B.Id,6:#####0}", ConsoleColor.Cyan, (!check.B || others.ContainsKey(capsule.B.Id)) ? ConsoleColor.DarkRed : System.Console.BackgroundColor);
             BaseObjects.Console.Write($"}}", ConsoleColor.Cyan);
-            BaseObjects.Console.Write($" L {capsule.Segment.Length.ToString("E2")} D [{capsule.Segment.Vector.Direction.X.ToString("0.000")}, {capsule.Segment.Vector.Direction.Y.ToString("0.000")}, {capsule.Segment.Vector.Direction.Z.ToString("0.000")}]", capsule.Segment.Length < GapConstants.Resolver ? ConsoleColor.Yellow : ConsoleColor.Gray);
+            BaseObjects.Console.Write($" L {capsule.Segment.Length.ToString("E2")} D [{capsule.Segment.Vector.Direction.X.ToString("0.000")}, {capsule.Segment.Vector.Direction.Y.ToString("0.000")}, {capsule.Segment.Vector.Direction.Z.ToString("0.000")}]", capsule.Segment.Length < GapConstantsQ.Resolver ? ConsoleColor.Yellow : ConsoleColor.Gray);
             //BaseObjects.Console.WriteLine(("A", ConsoleColor.Red), ("B", ConsoleColor.Green));
             BaseObjects.Console.Write($" λMin {slot.TotalSegment.Coordinate(capsule.A.Point),7:#0.0000} λMax {slot.TotalSegment.Coordinate(capsule.B.Point),7:#0.0000}  ΣL {slot.TotalSegment.Length.ToString("E2")}", ConsoleColor.Gray);
         }

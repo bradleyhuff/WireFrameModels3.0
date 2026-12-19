@@ -118,7 +118,7 @@ namespace BasicObjects.GeometricObjects
             return maxVector;
         }
 
-        public static Vector3DQ Interpolation(Vector3DQ a, Vector3DQ b, double alpha)
+        public static Vector3DQ Interpolation(Vector3DQ a, Vector3DQ b, Quadruple alpha)
         {
             return (1 - alpha) * a + alpha * b;
         }
@@ -178,7 +178,7 @@ namespace BasicObjects.GeometricObjects
 
         public override string ToString()
         {
-            return $"[ X: {X.ToString("##0.000000")} Y: {Y.ToString("##0.000000")} Z: {Z.ToString("##0.000000")} ]";
+            return $"[ X: {X.ToString("E24")} Y: {Y.ToString("E24")} Z: {Z.ToString("E24")} ]";
         }
 
         public static Vector3DQ Zero { get; } = new Vector3DQ(0, 0, 0);

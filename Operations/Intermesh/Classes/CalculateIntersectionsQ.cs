@@ -38,13 +38,15 @@ namespace Operations.Intermesh.Classes
 
                 var gatheringTriangle = gathering.Triangle;
                 var triangleTriangle = triangle.Triangle;
-                if (Triangle3DQ.AreCoplanar(triangle.Triangle, gathering.Triangle, 1e-9))
+                //if (Rectangle3DQ.Overlaps(gatheringTriangle.Box, triangleTriangle.Box))
                 {
-                    triangleTriangle = triangle.Triangle.ProjectionOnto(gathering.Triangle.Plane);
+                    if (Triangle3DQ.AreCoplanar(triangle.Triangle, gathering.Triangle, 1e-18))
+                    {
+                        triangleTriangle = triangle.Triangle.ProjectionOnto(gathering.Triangle.Plane);
+                    }
+                    var intersections = Triangle3DQ.LineSegmentIntersections(triangleTriangle, gatheringTriangle).ToArray();//
+                    intersectionSet.Intersections = intersections;
                 }
-
-                var intersections = Triangle3DQ.LineSegmentIntersections(triangleTriangle, gatheringTriangle).ToArray();//
-                intersectionSet.Intersections = intersections;
                 intersectionSet.IntersectedTriangle = triangle.Triangle;
                 intersectionSet.GatheringTriangle = gathering.Triangle;
             }

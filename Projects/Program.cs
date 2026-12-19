@@ -10,12 +10,12 @@
 //new CurvedPlate().Run();
 //new VectorAngleCheck().Run();
 //new RoundedCube().Run();
-new DiceMeshTest().Run();
-new IntermeshDevelopment().Run();
+//new DiceMeshTestQ().Run();
+//new IntermeshDevelopment().Run();
 
-//new UnionCheck().Run();
+new UnionCheckQ().Run();
 //new TriangleIntersections().Run();
 //new TriangleIntersectionTests().Run();
-//new Multiprecision().Run();
+//new Quadruple().Run();
 
 Console.ReadLine();

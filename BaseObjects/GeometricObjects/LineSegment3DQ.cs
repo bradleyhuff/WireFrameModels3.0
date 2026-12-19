@@ -52,7 +52,7 @@ namespace BasicObjects.GeometricObjects
 
         public bool IsDegenerate
         {
-            get { return Length < E.Double.ProximityError; }
+            get { return Length < Quadruple.ProximityError; }
         }
 
         private Point3DQ _center = null;
@@ -231,7 +231,7 @@ namespace BasicObjects.GeometricObjects
             return LinkingPoint(a, b) is null;
         }
 
-        public static LineSegment3DQ Intersection(LineSegment3DQ a, LineSegment3DQ b, double error = E.Double.ProximityError)
+        public static LineSegment3DQ Intersection(LineSegment3DQ a, LineSegment3DQ b, double error = Quadruple.ProximityError)
         {
             if (a is null || b is null) { return null; }
             if (a.IsDegenerate && b.IsDegenerate) { return null; }
@@ -257,7 +257,7 @@ namespace BasicObjects.GeometricObjects
             }
         }
 
-        private static LineSegment3DQ LineSegmentIntersectionMatch(LineSegment3DQ a, LineSegment3DQ b, double error = E.Double.ProximityError)
+        private static LineSegment3DQ LineSegmentIntersectionMatch(LineSegment3DQ a, LineSegment3DQ b, double error = Quadruple.ProximityError)
         {
             var line = a.LineExtension;
             if (!line.SegmentIsOnLine(b, error)) { return null; }
@@ -306,7 +306,7 @@ namespace BasicObjects.GeometricObjects
             }
         }
 
-        private static Point3DQ PointIntersectionMatch(LineSegment3DQ a, LineSegment3DQ b, double error = E.Double.ProximityError)
+        private static Point3DQ PointIntersectionMatch(LineSegment3DQ a, LineSegment3DQ b, double error = Quadruple.ProximityError)
         {
             var line = a.LineExtension;
             if (line.SegmentIsOnLine(b, error)) { return null; }
@@ -316,7 +316,7 @@ namespace BasicObjects.GeometricObjects
             return a.PointIsAtOrBetweenEndpoints(point, error) && b.PointIsAtOrBetweenEndpoints(point, error) ? point : null;
         }
 
-        public static Point3DQ PointIntersection(LineSegment3DQ segment, Line3DQ line, double error = E.Double.ProximityError)
+        public static Point3DQ PointIntersection(LineSegment3DQ segment, Line3DQ line, double error = Quadruple.ProximityError)
         {
             if (line.SegmentIsOnLine(segment, error)) { return null; }
             if (Line3DQ.AreParallel(line, segment.LineExtension)) { return null; }

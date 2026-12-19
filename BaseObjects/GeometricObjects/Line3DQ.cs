@@ -113,7 +113,7 @@ namespace BasicObjects.GeometricObjects
         public Point3DQ Projection(Point3DQ p)
         {
             Vector3DQ vector = Vector;
-            if (vector.Magnitude < E.Double.ProximityError) { return null; }
+            if (vector.Magnitude < Quadruple.ProximityError) { return null; }
             Point3DQ start = Start;
             Quadruple α = (vector.X * (p.X - start.X) + vector.Y * (p.Y - start.Y) + vector.Z * (p.Z - start.Z)) /
                 (vector.X * vector.X + vector.Y * vector.Y + vector.Z * vector.Z);
@@ -146,7 +146,7 @@ namespace BasicObjects.GeometricObjects
         public static LineSegment3DQ Intersection(Point3DQ aStart, Vector3DQ aVector, Point3DQ bStart, Vector3DQ bVector)
         {
             var direction = Vector3DQ.Cross(aVector.Direction, bVector.Direction);
-            if (direction.Magnitude < E.Double.ProximityError) { return null; } // Vectors are parallel.
+            if (direction.Magnitude < Quadruple.ProximityError) { return null; } // Vectors are parallel.
 
             E.LinearSystemsQ.Solve3x3(
                 aVector.X, -bVector.X, direction.X,
@@ -171,7 +171,7 @@ namespace BasicObjects.GeometricObjects
             var aVectorNormal = aVector.Direction;
             var bVectorNormal = bVector.Direction;
             var direction = Vector3DQ.Cross(aVectorNormal, bVectorNormal);
-            if (direction.Magnitude < E.Double.ProximityError) { gap = Quadruple.NaN; return null; }// take out later
+            if (direction.Magnitude < Quadruple.ProximityError) { gap = Quadruple.NaN; return null; }// take out later
 
             E.LinearSystemsQ.Solve3x3(
                 aVector.X, -bVector.X, direction.X, 
@@ -198,7 +198,7 @@ namespace BasicObjects.GeometricObjects
             if (b.PointIsOnLine(a.Start)) { return a.Start; }
             if (b.PointIsOnLine(a.End)) { return a.End; }
             var intersection = MidPointIntersection(a.Start, a.Vector, b.Start, b.Vector, out Quadruple gap);
-            if (gap > E.Double.ProximityError) { return null; }
+            if (gap > Quadruple.ProximityError) { return null; }
             return a.PointIsAtOrBetweenEndpoints(intersection) ? intersection : null;
         }
 
@@ -207,7 +207,7 @@ namespace BasicObjects.GeometricObjects
             if (b.PointIsOnLine(a.Start)) { return null; }
             if (b.PointIsOnLine(a.End)) { return null; }
             var intersection = MidPointIntersection(a.Start, a.Vector, b.Start, b.Vector, out Quadruple gap);
-            if (gap > E.Double.ProximityError) { return null; }
+            if (gap > Quadruple.ProximityError) { return null; }
             return a.PointIsAtOrBetweenEndpoints(intersection) ? intersection : null;
         }
 

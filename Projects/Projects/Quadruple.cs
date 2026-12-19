@@ -1,25 +1,30 @@
-﻿using WireFrameModels3._0;
+﻿using BaseObjects;
 using BaseObjects.Math;
+using WireFrameModels3._0;
+using Console = System.Console;
 
 namespace Projects.Projects
 {
-    internal class Multiprecision : ProjectBase
+    internal class Quadruple : ProjectBase
     {
         protected override void RunProject()
         {
-            Quadruple a = 1;
-            Quadruple b = 7;
+            BaseObjects.Math.Quadruple a = 1;
+            BaseObjects.Math.Quadruple b = 7;
+
+            var templateP = $"0.{"0".Repeat(24)}";
 
             var c = a / b;
-            var d = Quadruple.Sqrt(c);
-            var e = Quadruple.e;
+            var d = BaseObjects.Math.Quadruple.Sqrt(c);
+            var e = BaseObjects.Math.Quadruple.e;
             var f = d ^ e;
 
-            Console.WriteLine(c);
+            Console.WriteLine(c.ToString("E24"));
             Console.WriteLine(d);
             Console.WriteLine(e);
-            Console.WriteLine(Quadruple.Ln(e));
-            Console.WriteLine(Quadruple.π);
+            Console.WriteLine(BaseObjects.Math.Quadruple.Ln(e));
+            Console.WriteLine(BaseObjects.Math.Quadruple.π);
+            Console.WriteLine(c);
 
             int loops = 1000000;
             var start = DateTime.Now;
@@ -35,11 +40,11 @@ namespace Projects.Projects
             Console.WriteLine($"Double precision time: {doublePrecisionTime.TotalSeconds} Operations/sec: {(loops / doublePrecisionTime.TotalSeconds).ToString("F0")}");
 
             start = DateTime.Now;
-            Quadruple test2 = 2;
-            Quadruple sum2 = 0;
+            BaseObjects.Math.Quadruple test2 = 2;
+            BaseObjects.Math.Quadruple sum2 = 0;
             for (int i = 0; i < loops; i++)
             {
-                sum2 += Quadruple.Sqrt(test2);
+                sum2 += BaseObjects.Math.Quadruple.Sqrt(test2);
             }
             end = DateTime.Now;
             var quadruplePrecisionTime = end - start;

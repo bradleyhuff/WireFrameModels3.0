@@ -96,12 +96,12 @@ namespace BasicObjects.GeometricObjects
             return Distance(point) * Quadruple.Sign(Vector3DQ.Dot(Normal, vector.Direction));
         }
 
-        public bool PointIsOnPlane(Point3DQ point, double error = E.Double.ProximityError)
+        public bool PointIsOnPlane(Point3DQ point, double error = Quadruple.ProximityError)
         {
             return Distance(point) < error;
         }
 
-        public bool AllPointsOnPlane(double error = E.Double.ProximityError, params Point3DQ[] points)
+        public bool AllPointsOnPlane(double error = Quadruple.ProximityError, params Point3DQ[] points)
         {
             foreach(var point in points)
             {
@@ -220,7 +220,7 @@ namespace BasicObjects.GeometricObjects
         {
             // cross of plane and other plane to give the normal plane.
             var vector = Cross(aa, bb);
-            if (vector.Magnitude < E.Double.ProximityError) { return null; }
+            if (vector.Magnitude < Quadruple.ProximityError) { return null; }
 
             // solves for a point in line which is intersection between given planes and the normal plane.
             E.LinearSystemsQ.Solve3x3(

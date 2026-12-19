@@ -49,45 +49,6 @@ namespace Operations.Diagnostics.Intermesh
             var links = triangleLinks.Select(t => new Combination(t.Value)).DistinctBy(c => c, CombinationComparer.Comparer).Where(l => l.Array.Length > 1);
             if (links.Any()) { BaseObjects.Console.WriteLine($"Links: {string.Join(", ", links)}"); }
 
-            //var point1 = singlePoints.FirstOrDefault(p => p.Id == 157470);
-            //var point2 = singlePoints.FirstOrDefault(p => p.Id == 157456);
-            //if (point1 is not null)
-            //{
-            //    var focusAt = point1.Point;
-            //    var magnification = 1e6;
-            //    var zone = new Rectangle3D(focusAt, 1 / magnification);
-
-            //    var clips = zone.Clip(mesh.Triangles.Select(t => t.Triangle));
-            //    clips = clips.TranslateToPointAndScale(focusAt, magnification);
-            //    WavefrontFile.Export(clips, $"Wavefront/SurfaceBoundary/ZoomIn-{point1.Id}");
-
-            //    clips = zone.Clip(surfaceBoundaryEdges.Select(e => e.Value.Segment));
-            //    clips = clips.TranslateToPointAndScale(focusAt, magnification);
-            //    WavefrontFile.Export(clips, $"Wavefront/SurfaceBoundary/EdgeZoomIn-{point1.Id}");
-
-            //    var bucket = new BoxBucket<Position>(mesh.Positions);
-            //    var matches = bucket.Fetch(point1, 1e-8);
-
-            //    BaseObjects.Console.WriteLine($"Nearby: \n{string.Join("\n", matches.Select(m => $"{m.Id} {Point3D.Distance(m.Point, point1.Point)}"))}");
-
-            //    foreach (var triangle in point1.Triangles)
-            //    {
-            //        clips = zone.Clip(triangle.Triangle);
-            //        clips = clips.TranslateToPointAndScale(focusAt, magnification);
-            //        WavefrontFile.Export(clips, $"Wavefront/SurfaceBoundary/Triangles-{triangle.Id}-{point1.Id}");
-            //    }
-            //    foreach (var triangle in point2.Triangles)
-            //    {
-            //        clips = zone.Clip(triangle.Triangle);
-            //        clips = clips.TranslateToPointAndScale(focusAt, magnification);
-            //        WavefrontFile.Export(clips, $"Wavefront/SurfaceBoundary/Triangles-{triangle.Id}-{point2.Id}");
-            //    }
-            //}
-
-
-            //var point2 = singlePoints.First(p => p.Id == 156414);
-            //BaseObjects.Console.WriteLine($"Point1 triangles: {string.Join(", ", point1.Triangles.Select(t => t.Id))}", ConsoleColor.Yellow);
-            //BaseObjects.Console.WriteLine($"Point2 triangles: {string.Join(", ", point2.Triangles.Select(t => t.Id))}", ConsoleColor.Yellow);
         }
 
         private static Dictionary<int, List<PositionEdgeQ>> GetPointCount(Combination2Dictionary<PositionEdgeQ> edges)

@@ -33,9 +33,9 @@ namespace Operations.Intermesh.Classes
 
                 count++;
 
-                //BaseObjects.Console.WriteLine($"{count} Was changed {wasChanged}",
-                //    count > 19 ? ConsoleColor.White : ConsoleColor.Gray,
-                //    count > 19 ? ConsoleColor.Red : ConsoleColor.Black);
+                BaseObjects.Console.WriteLine($"{count} Was changed {wasChanged}",
+                    count > 19 ? ConsoleColor.White : ConsoleColor.Gray,
+                    count > 19 ? ConsoleColor.Red : ConsoleColor.Black);
                 if (!wasChanged || count > 19) { break; }
             }
 

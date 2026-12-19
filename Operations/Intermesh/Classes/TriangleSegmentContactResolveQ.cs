@@ -25,9 +25,9 @@ namespace Operations.Intermesh.Classes
 
                 count++;
 
-                //BaseObjects.Console.WriteLine($"{count} Was changed {wasChanged}",
-                //    count > 19 ? ConsoleColor.White : ConsoleColor.Gray,
-                //    count > 19 ? ConsoleColor.Red : ConsoleColor.Black);
+                BaseObjects.Console.WriteLine($"{count} Was changed {wasChanged}",
+                    count > 19 ? ConsoleColor.White : ConsoleColor.Gray,
+                    count > 19 ? ConsoleColor.Red : ConsoleColor.Black);
                 if (!wasChanged || count > 19) { break; }
             }
 
@@ -67,7 +67,7 @@ namespace Operations.Intermesh.Classes
             foreach (var segment in allSegments)
             {
                 var matches = segmentBucket.Fetch(segment, 1e-5).Where(m => m.Id != segment.Id).ToArray();
-                segment.AddRangeContacts(matches.Where(m => LineSegment3DQ.Distance(m.Segment, segment.Segment) < GapConstants.Resolver).ToArray());
+                segment.AddRangeContacts(matches.Where(m => LineSegment3DQ.Distance(m.Segment, segment.Segment) < GapConstantsQ.Resolver).ToArray());
             }
 
             //var contacts = intermeshTriangles.SelectMany(t => t.Segments.Where(s => !s.IsRemoved).SelectMany(s => s.Contacts.Where(s => !s.IsRemoved)).DistinctBy(c => c.Id));
@@ -101,7 +101,7 @@ namespace Operations.Intermesh.Classes
             EdgeSlotResolve(intermeshTriangles);
             InlineMultiSlotSegmentResolve(intermeshTriangles);
             JunctionSlotResolve(intermeshTriangles);
-            CoplanarResolve(intermeshTriangles);
+            //CoplanarResolve(intermeshTriangles);
             return true;
         }
 
@@ -267,7 +267,7 @@ namespace Operations.Intermesh.Classes
 
             while (true)
             {
-                shortSegments = segments.Where(s => s.Segment.Length < GapConstants.Resolver && !s.IsRemoved).ToArray();
+                shortSegments = segments.Where(s => s.Segment.Length < GapConstantsQ.Resolver && !s.IsRemoved).ToArray();
                 if (!shortSegments.Any()) { break; }
 
                 foreach (var shortSegment in shortSegments.NonAdjoining())
@@ -443,10 +443,10 @@ namespace Operations.Intermesh.Classes
         }
         private static void CoplanarResolve(IEnumerable<IntermeshTriangleQ> intermeshTriangles)
         {
-            var kinkTriangles = intermeshTriangles.Where(t => t.CoplanarDeviation > GapConstants.Resolver);
+            var kinkTriangles = intermeshTriangles.Where(t => t.CoplanarDeviation > GapConstantsQ.Resolver);
             foreach (var kinkTriangle in kinkTriangles)
             {
-                var kinkPoints = kinkTriangle.Segments.Points().Where(p => kinkTriangle.Triangle.Plane.Distance(p.Point) > GapConstants.Resolver).ToArray();
+                var kinkPoints = kinkTriangle.Segments.Points().Where(p => kinkTriangle.Triangle.Plane.Distance(p.Point) > GapConstantsQ.Resolver).ToArray();
                 var kinkPoints2 = kinkPoints.Select(k => k.Id).ToArray();
                 //BaseObjects.Console.WriteLine($"Kink triangle {kinkTriangle.Id}  {kinkTriangle.CoplanarDeviation.ToString("E3")} Kink points {string.Join(", ", kinkPoints.Select(k => k.Id))}", ConsoleColor.Black, ConsoleColor.Yellow);
                 var segmentsToMoveTable = new Dictionary<int, List<(IntermeshTriangleQ Triangle, IntermeshSegmentQ Segment)>>();
@@ -514,7 +514,7 @@ namespace Operations.Intermesh.Classes
                     for (int i = 0; i < orderedPoints.Length - 1; i++)
                     {
                         var replace = new IntermeshSegmentQ(orderedPoints[i].Point, orderedPoints[i + 1].Point);
-                        //if (replace.Segment.Length < GapConstants.Resolver)
+                        //if (replace.Segment.Length < GapConstantsQ.Resolver)
                         //{
                         //    BaseObjects.Console.WriteLine($"Edge slot resolve short replacement {replace.Key} {replace.Segment.Length}", ConsoleColor.Yellow);
                         //}

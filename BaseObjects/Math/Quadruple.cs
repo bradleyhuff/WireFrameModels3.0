@@ -1,9 +1,11 @@
-﻿using DoubleDouble;
+﻿using BasicObjects.GeometricObjects;
+using DoubleDouble;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 
 namespace BaseObjects.Math
 {
-    public struct Quadruple
+    public struct Quadruple : IEquatable<Quadruple>, IComparable<Quadruple>
     {
         public const double ProximityError = 1.0e-24;
         public const double DifferenceError = 1.0e-27;
@@ -77,6 +79,18 @@ namespace BaseObjects.Math
         public string ToString(string format)
         {
             return _value.ToString(format);
+        }
+
+        public bool Equals(Quadruple other)
+        {
+            return this == other;
+        }
+
+        public int CompareTo(Quadruple other)
+        {
+            if (this < other) return -1;
+            if (this > other) return 1;
+            return 0;
         }
 
         public static implicit operator Quadruple(string input)
@@ -419,6 +433,22 @@ namespace BaseObjects.Math
         public static Quadruple Atanh(Quadruple a)
         {
             return new Quadruple(ddouble.Atanh(a._value));
+        }
+    }
+
+    public static class QuadrupleCollections{
+        public static Quadruple Average(this IEnumerable<Quadruple> source)
+        {
+            List<Quadruple> list = source.ToList();
+
+            Quadruple sum = list[0];
+
+            for (int i = 1; i < list.Count; i++)
+            {
+                sum += list[i];
+            }
+
+            return sum / list.Count;
         }
     }
 }
